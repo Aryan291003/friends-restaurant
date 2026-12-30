@@ -5,7 +5,7 @@ The app uses PostgreSQL on Amazon RDS; a menu CSV can be kept in Amazon S3.
 ## One-time setup
 ```bash
 aws s3 mb s3://YOUR-MENU-BUCKET --region ca-central-1
-aws s3api put-bucket-versioning --bucket YOUR-MENU-BUCKET \
+aws s3api put-bucket-versioning --bucket 
   --versioning-configuration Status=Enabled
 ```
 1. Create an RDS PostgreSQL instance. Keep it private and allow port 5432 only from your app server.
