@@ -1,0 +1,13 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Tandoor · Curry · Biryani · Bar</p>
+  <h1>Good food tastes better<br>with <em>Friends</em>.</h1>
+  <p>Authentic Indian flavours, sizzling grills and cold drinks. Order for pickup, delivery or right from your table.</p>
+  <a class="btn" href="{% url 'menu' %}">Order now</a>
+</section>
+<h2>Explore the menu</h2>
+<div class="chips">{% for c in categories %}<a class="chip" href="{% url 'menu' %}?category={{ c.slug }}">{{ c.icon }} {{ c.name }}</a>{% endfor %}</div>
+<h2>Chef's favourites</h2>
+<div class="grid">{% for item in featured %}{% include "restaurant/_card.html" %}{% endfor %}</div>
+{% endblock %}

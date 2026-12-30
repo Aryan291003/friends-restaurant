@@ -1,0 +1,5 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<h1>{% if item %}Edit {{ item.name }}{% else %}New dish{% endif %}</h1>
+<form method="post" class="card pad form narrow">{% csrf_token %}{{ form.as_p }}<button class="btn">Save</button></form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<h1>Menu manager</h1>{% include "restaurant/dashboard/_tabs.html" %}
+<p><a class="btn" href="{% url 'menu_new' %}">+ New dish</a></p>
+<div class="card scroll"><table>
+  <tr><th>Dish</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr>
+  {% for i in items %}<tr>
+    <td>{{ i.name }}</td><td>{{ i.category }}</td><td>${{ i.price }}</td>
+    <td><form method="post" action="{% url 'menu_toggle' i.pk %}">{% csrf_token %}<button class="tag {% if i.is_available %}veg{% else %}nonveg{% endif %}">{% if i.is_available %}Available{% else %}Sold out{% endif %}</button></form></td>
+    <td><a href="{% url 'menu_edit' i.pk %}">Edit</a></td>
+  </tr>{% endfor %}
+</table></div>
+{% endblock %}

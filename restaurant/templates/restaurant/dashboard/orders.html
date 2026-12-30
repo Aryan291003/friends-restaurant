@@ -1,0 +1,23 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<meta http-equiv="refresh" content="30">
+<h1>Live orders</h1>{% include "restaurant/dashboard/_tabs.html" %}
+<div class="board">
+{% for label, orders in columns %}
+  <section><h2>{{ label }}</h2>
+  {% for o in orders %}
+    <div class="card pad">
+      <div class="row"><b>#{{ o.pk }} {{ o.customer_name }}</b><span class="tag">{{ o.get_order_type_display }}{% if o.table_number %} · T{{ o.table_number }}{% endif %}</span></div>
+      <div class="muted">{{ o.phone }} · {{ o.created_at|time:"g:i A" }}</div>
+      <ul>{% for i in o.items.all %}<li>{{ i.quantity }} × {{ i.name }}</li>{% endfor %}</ul>
+      {% if o.address %}<div class="muted">{{ o.address }}</div>{% endif %}
+      {% if o.notes %}<div class="alert">{{ o.notes }}</div>{% endif %}
+      <form method="post" action="{% url 'order_set_status' o.pk %}" class="actions">{% csrf_token %}
+        {% for value, name in o.next_statuses %}<button class="btn sm {% if value == 'cancelled' %}ghost{% endif %}" name="status" value="{{ value }}">{% if value == 'cancelled' %}Cancel{% else %}Mark {{ name|lower }}{% endif %}</button>{% endfor %}
+      </form>
+    </div>
+  {% empty %}<p class="muted">Nothing here.</p>{% endfor %}
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

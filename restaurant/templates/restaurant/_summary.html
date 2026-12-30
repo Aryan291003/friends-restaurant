@@ -1,0 +1,4 @@
+<div class="row"><span>Subtotal</span><span>${{ totals.subtotal }}</span></div>
+{% if totals.delivery_fee %}<div class="row"><span>Delivery</span><span>${{ totals.delivery_fee }}</span></div>{% endif %}
+<div class="row"><span>GST</span><span>${{ totals.tax }}</span></div>
+<div class="row total"><span>Total</span><span>${{ totals.total }}</span></div>

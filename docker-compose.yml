@@ -1,0 +1,29 @@
+services:
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      SECURE_COOKIES: "False"   # local HTTP only; remove behind HTTPS
+      DB_HOST: db
+      DB_NAME: friends
+      DB_USER: friends
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      DB_SSLMODE: disable
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: friends
+      POSTGRES_USER: friends
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U friends"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:

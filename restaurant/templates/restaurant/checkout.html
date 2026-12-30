@@ -1,0 +1,14 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="split">
+  <form method="post" class="card pad form">{% csrf_token %}{{ form.as_p }}
+    <p class="muted">Delivery adds ${{ delivery_fee }} plus GST. Pay at the counter or on delivery.</p>
+    <button class="btn block">Place order</button>
+  </form>
+  <aside class="card pad">
+    {% for l in lines %}<div class="row"><span>{{ l.qty }} × {{ l.item.name }}</span><span>${{ l.total }}</span></div>{% endfor %}
+    <hr>{% include "restaurant/_summary.html" %}
+  </aside>
+</div>
+{% endblock %}

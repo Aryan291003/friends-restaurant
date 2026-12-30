@@ -1,0 +1,20 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Menu · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1>Our menu</h1>
+<form class="search" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search dishes, e.g. paneer" aria-label="Search">
+  <input type="hidden" name="category" value="{{ active }}">
+  <label class="check"><input type="checkbox" name="veg" value="1" {% if veg %}checked{% endif %}> Veg only</label>
+  <button class="btn">Search</button>
+</form>
+<div class="chips">
+  <a class="chip {% if not active %}on{% endif %}" href="{% url 'menu' %}">All</a>
+  {% for c in categories %}<a class="chip {% if active == c.slug %}on{% endif %}" href="?category={{ c.slug }}{% if veg %}&veg=1{% endif %}">{{ c.icon }} {{ c.name }}</a>{% endfor %}
+</div>
+{% regroup items by category as groups %}
+{% for g in groups %}
+  <h2>{{ g.grouper.name }}</h2>
+  <div class="grid">{% for item in g.list %}{% include "restaurant/_card.html" %}{% endfor %}</div>
+{% empty %}<p class="muted">No dishes match your search.</p>{% endfor %}
+{% endblock %}

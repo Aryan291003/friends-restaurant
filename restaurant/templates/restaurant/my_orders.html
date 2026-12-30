@@ -1,0 +1,7 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<h1>My orders</h1>
+{% for o in orders %}
+<a class="card pad row" href="{% url 'order_status' o.token %}"><span>#{{ o.pk }} · {{ o.created_at|date:"M j, g:i A" }}</span><span class="tag">{{ o.get_status_display }}</span><b>${{ o.total }}</b></a>
+{% empty %}<p>No orders yet.</p>{% endfor %}
+{% endblock %}

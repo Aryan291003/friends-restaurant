@@ -1,0 +1,23 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<h1>Your cart</h1>
+{% if lines %}
+<div class="split">
+  <div class="card pad">
+    {% for l in lines %}
+    <div class="row line">
+      <div><b>{{ l.item.name }}</b><div class="muted">${{ l.item.price }} each</div></div>
+      <form method="post" action="{% url 'cart_update' l.item.pk %}" class="qty">{% csrf_token %}
+        <input type="number" name="qty" value="{{ l.qty }}" min="0" max="20" aria-label="Quantity">
+        <button class="btn sm ghost">Update</button>
+      </form>
+      <b>${{ l.total }}</b>
+    </div>
+    {% endfor %}
+  </div>
+  <aside class="card pad">{% include "restaurant/_summary.html" %}
+    <p><a class="btn block" href="{% url 'checkout' %}">Checkout</a></p>
+    <p class="muted">Set quantity to 0 to remove a dish.</p></aside>
+</div>
+{% else %}<p>Your cart is empty. <a href="{% url 'menu' %}">Browse the menu</a></p>{% endif %}
+{% endblock %}

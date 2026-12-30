@@ -1,0 +1,12 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<h1>Today at a glance</h1>{% include "restaurant/dashboard/_tabs.html" %}
+<div class="stats">
+  <div class="card pad"><span class="muted">Orders today</span><strong>{{ stats.count }}</strong></div>
+  <div class="card pad"><span class="muted">Order value today</span><strong>${{ stats.revenue|default:0|floatformat:2 }}</strong></div>
+  <div class="card pad"><span class="muted">Open orders</span><strong>{{ open_count }}</strong></div>
+  <div class="card pad"><span class="muted">Sold-out dishes</span><strong>{{ sold_out }}</strong></div>
+</div>
+<h2>Top sellers today</h2>
+<div class="card pad narrow">{% for t in top %}<div class="row"><span>{{ t.name }}</span><b>{{ t.sold }}</b></div>{% empty %}No sales yet.{% endfor %}</div>
+{% endblock %}
