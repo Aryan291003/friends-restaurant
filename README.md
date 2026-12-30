@@ -70,12 +70,4 @@ docs/          AWS guide and screenshots
 
 Screenshots use sample data.
 
-## Before going live
-- Add your address, phone, hours and real prices.
-- Online card payment is **not** included (pay at counter or on delivery). Add Stripe or similar if needed.
-- Confirm tax and alcohol rules with your local authority.
-- Serve over HTTPS with `DEBUG=False` and a strong `SECRET_KEY`.
-- Add login rate limiting and checkout spam protection.
 
-## AWS
-See [docs/AWS.md](docs/AWS.md).
